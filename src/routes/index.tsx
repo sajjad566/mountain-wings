@@ -780,41 +780,49 @@ function Index() {
         })}
       </nav>
 
-      {/* Menu sheet */}
-      {open && (
+      {/* Menu sheet. Always mounted so it can animate out as well as in; inert while closed
+          keeps it out of the tab order and away from screen readers. */}
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        aria-hidden={!open}
+        inert={!open}
+        className={`fixed inset-0 z-50 transition-[visibility] duration-500 ${open ? "visible" : "invisible"}`}
+      >
         <div
-          className="fixed inset-0 z-50 bg-sky-deep/60 backdrop-blur-sm"
           onClick={() => setOpen(false)}
+          className={`absolute inset-0 bg-sky-deep/60 backdrop-blur-sm transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
+        />
+        <div
+          className={`absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto rounded-t-3xl bg-background p-5 shadow-float transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${open ? "translate-y-0" : "translate-y-full"}`}
         >
-          <div
-            className="absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto rounded-t-3xl bg-background p-5"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-border" />
-            <div className="mb-4 flex items-center justify-between">
-              <Logo />
-              <button
+          <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-border" />
+          <div className="mb-4 flex items-center justify-between">
+            <Logo />
+            <button
+              onClick={() => setOpen(false)}
+              className="text-sm font-bold"
+            >
+              Close
+            </button>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            {menu.map(([m, u], i) => (
+              <a
+                key={m}
+                {...linkProps(u)}
                 onClick={() => setOpen(false)}
-                className="text-sm font-bold"
+                // Links rise in one after another on open; on close they all fade together.
+                style={{ transitionDelay: open ? `${120 + i * 18}ms` : "0ms" }}
+                className={`rounded-2xl bg-card p-3 text-sm font-semibold shadow-float transition duration-300 ${open ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`}
               >
-                Close
-              </button>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              {menu.map(([m, u]) => (
-                <a
-                  key={m}
-                  {...linkProps(u)}
-                  onClick={() => setOpen(false)}
-                  className="rounded-2xl bg-card p-3 text-sm font-semibold shadow-float"
-                >
-                  {m}
-                </a>
-              ))}
-            </div>
+                {m}
+              </a>
+            ))}
           </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }
