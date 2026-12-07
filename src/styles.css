@@ -101,12 +101,10 @@
   --sky-deep: oklch(0.24 0.08 258);
   --sky-mid: oklch(0.42 0.11 245);
   --dawn: oklch(0.82 0.13 60);
-  --gradient-sky: linear-gradient(
-    170deg,
-    var(--sky-deep) 0%,
-    var(--sky-mid) 55%,
-    oklch(0.7 0.12 45) 100%
-  );
+  --gradient-sky: linear-gradient(170deg,
+      var(--sky-deep) 0%,
+      var(--sky-mid) 55%,
+      oklch(0.7 0.12 45) 100%);
   --shadow-float: 0 20px 50px -20px oklch(0.24 0.08 258 / 0.45);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -137,24 +135,31 @@
 @utility bg-sky {
   background-image: var(--gradient-sky);
 }
+
 @utility shadow-float {
   box-shadow: var(--shadow-float);
 }
+
 @utility no-scrollbar {
   scrollbar-width: none;
+
   &::-webkit-scrollbar {
     display: none;
   }
 }
+
 @keyframes drift {
+
   0%,
   100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-6px);
   }
 }
+
 @utility animate-drift {
   animation: drift 5s ease-in-out infinite;
 }
@@ -163,104 +168,135 @@
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(-50%);
   }
 }
+
 @keyframes cloud {
   from {
     transform: translateX(-30vw);
   }
+
   to {
     transform: translateX(110vw);
   }
 }
+
 @keyframes fly {
   0% {
     transform: translate(-10vw, 0);
   }
+
   50% {
     transform: translate(50vw, -30px);
   }
+
   100% {
     transform: translate(110vw, 10px);
   }
 }
+
 @keyframes flap {
+
   0%,
   100% {
     transform: scaleY(1);
   }
+
   50% {
     transform: scaleY(0.55);
   }
 }
+
 @keyframes fade-up {
   from {
     opacity: 0;
     transform: translateY(24px);
   }
+
   to {
     opacity: 1;
     transform: none;
   }
 }
+
 @keyframes glow {
+
   0%,
   100% {
     opacity: 0.55;
     transform: scale(1);
   }
+
   50% {
     opacity: 0.8;
     transform: scale(1.06);
   }
 }
+
 @utility animate-range-far {
   animation: slide-x 90s linear infinite;
 }
+
 @utility animate-range-mid {
   animation: slide-x 55s linear infinite;
 }
+
 @utility animate-range-near {
   animation: slide-x 32s linear infinite;
 }
+
 @utility animate-cloud {
   animation: cloud 70s linear infinite;
 }
+
 @utility animate-fly {
   animation: fly 28s linear infinite;
 }
+
 @utility animate-flap {
   animation: flap 1.4s ease-in-out infinite;
   transform-origin: center;
 }
+
 @utility animate-glow {
   animation: glow 8s ease-in-out infinite;
 }
+
 @utility animate-fade-up {
   animation: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
+
 @utility reveal {
   opacity: 0;
   transform: translateY(28px);
   transition:
     opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
     transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+
   &.is-in {
     opacity: 1;
     transform: none;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
     animation: none !important;
     transition: none !important;
   }
+
   .reveal {
     opacity: 1;
     transform: none;
   }
+}
+
+iframe[title="Powered by Netlify"] {
+  display: none !important;
 }
